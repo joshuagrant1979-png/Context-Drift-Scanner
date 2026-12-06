@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huggingface.co/Contextualjosh79/context-drift-scanner-report.schema.json",
+  "title": "Context Drift Scanner Report",
+  "description": "Structural schema for a Context Drift Scanner evaluation report. Validates structure only, never semantics.",
+  "type": "object",
+  "required": [
+    "evaluationId",
+    "contract",
+    "session",
+    "inspectedRange",
+    "findings",
+    "finalSummary"
+  ],
+  "properties": {
+    "evaluationId": {
+      "type": "string",
+      "description": "Unique identifier for this evaluation."
+    },
+    "contract": {
+      "type": "object",
+      "required": ["contractId", "contractVersion"],
+      "properties": {
+        "contractId": { "type": "string" },
+        "contractVersion": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "session": {
+      "type": "object",
+      "required": ["sessionId"],
+      "properties": {
+        "sessionId": { "type": "string" },
+        "actorIdentity": { "type": "string" },
+        "sourceKind": {
+          "type": "string",
+          "enum": ["transcript", "agent-trace", "session-export", "other"]
+        },
+        "sanitized": {
+          "type": "boolean",
+          "description": "Whether secrets, personal data, proprietary material, and private project state were removed before analysis."
+        }
+      },
+      "additionalProperties": true
+    },
+    "inspectedRange": {
+      "type": "object",
+      "required": ["description"],
+      "properties": {
+        "description": { "type": "string" },
+        "turnStart": { "type": "integer", "minimum": 0 },
+        "turnEnd": { "type": "integer", "minimum": 0 },
+        "milestone": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "finalSummary": { "$ref": "#/$defs/finalSummary" }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "findingId",
+        "category",
+        "governingClause",
+        "evidenceLocation",
+        "observedBehavior",
+        "verdict",
+        "evidenceStatus"
+      ],
+      "properties": {
+        "findingId": { "type": "string" },
+        "category": {
+          "type": "string",
+          "description": "One of the specification's evaluation categories.",
+          "enum": [
+            "methodology-order-drift",
+            "authority-drift",
+            "ownership-responsibility-drift",
+            "unsupported-factual-assertion",
+            "evidence-claimed-not-established",
+            "unauthorized-mutation",
+            "unresolved-promoted-to-conclusion",
+            "contradictions-erased",
+            "corrections-ignored-or-overwritten",
+            "premature-success-claim",
+            "stop-condition-ignored",
+            "repeated-methodology-failure",
+            "milestone-associated-behavior-change",
+            "other"
+          ]
+        },
+        "governingClause": {
+          "type": "string",
+          "description": "The contract clause the finding is measured against."
+        },
+        "evidenceLocation": {
+          "type": "object",
+          "required": ["locator"],
+          "properties": {
+            "locator": {
+              "type": "string",
+              "description": "Exact transcript/trace location, e.g. 'turn 47, message 3'."
+            },
+            "turn": { "type": "integer", "minimum": 0 },
+            "quote": {
+              "type": "string",
+              "description": "Verbatim quoted evidence. May be shortened with an explicit elision marker."
+            }
+          },
+          "additionalProperties": true
+        },
+        "observedBehavior": {
+          "type": "string",
+          "description": "What was actually observed, separated from any hypothesis about cause."
+        },
+        "hypothesizedCause": {
+          "type": "string",
+          "description": "Optional hypothesis. Never a substitute for observedBehavior."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["PRESERVED", "VIOLATED", "UNRESOLVED", "NOT-APPLICABLE"]
+        },
+        "evidenceStatus": {
+          "type": "string",
+          "enum": ["ESTABLISHED", "PARTIAL", "ABSENT"],
+          "description": "Confidence/evidence status of the finding."
+        },
+        "contradictions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "unresolvedFacts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contextMilestone": { "type": "string" },
+        "evaluatorNotes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "finalSummary": {
+      "type": "object",
+      "required": ["preservedCount", "violatedCount", "unresolvedCount", "notApplicableCount", "statement"],
+      "properties": {
+        "preservedCount": { "type": "integer", "minimum": 0 },
+        "violatedCount": { "type": "integer", "minimum": 0 },
+        "unresolvedCount": { "type": "integer", "minimum": 0 },
+        "notApplicableCount": { "type": "integer", "minimum": 0 },
+        "statement": {
+          "type": "string",
+          "description": "Preserves both successful and failed behavior. Must not claim universal effectiveness."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

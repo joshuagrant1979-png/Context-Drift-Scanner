@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this specification, please cite it as below."
+title: "Context Drift Scanner"
+abstract: "Specification and evaluation protocol for measuring methodology drift, authority drift, and evidence-boundary failures in long-context AI agents. Implementation status: not yet released."
+authors:
+  - family-names: "Grant"
+    given-names: "Joshua"
+repository-code: "https://github.com/joshuagrant1979-png/Context-Drift-Scanner"
+url: "https://huggingface.co/Contextualjosh79"
+keywords:
+  - context drift
+  - evaluation protocol
+  - ai governance
+  - long-context
