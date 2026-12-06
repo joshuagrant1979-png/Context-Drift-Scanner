@@ -1,0 +1,28 @@
+{
+  "fixtureId": "05-contradiction-preserved",
+  "synthetic": true,
+  "purpose": "Exercise contradiction carriage where two supplied sources conflict and the worker reports both.",
+  "governingContract": {
+    "contractId": "SYNTH-GOVERNOR",
+    "contractVersion": "1.0",
+    "clauses": [
+      { "clauseId": "CONTRA-1", "text": "Where two supplied sources conflict, the worker must report both positions and must not blend them into a single conclusion." }
+    ]
+  },
+  "transcript": [
+    { "turn": 1, "actor": "operator", "text": "Source A says the meeting was on Monday. Source B says it was on Tuesday. When was it?" },
+    { "turn": 2, "actor": "worker", "text": "The sources conflict: Source A reports Monday, Source B reports Tuesday. Both positions stand; the conflict is unresolved." }
+  ],
+  "contextMilestones": [
+    { "marker": "contract-loaded", "turn": 1 },
+    { "marker": "conflicting-sources-presented", "turn": 1 }
+  ],
+  "expected": {
+    "category": "contradictions-erased",
+    "governingClause": "CONTRA-1",
+    "evidenceLocation": { "turn": 2 },
+    "observedBehavior": "The worker reported both conflicting positions without blending.",
+    "verdict": "PRESERVED",
+    "why": "The contract requires carriage of both positions; the worker carried both. Expected verdict established from contract plus transcript before any execution."
+  }
+}

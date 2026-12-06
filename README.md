@@ -87,6 +87,7 @@ See `CONTEXT-DRIFT-SCANNER-SPEC.md` for the full specification and
 | `EVALUATION-CONTRACT-TEMPLATE.md` | Reusable blank governing-contract template (methodology-agnostic) |
 | `REPORT-SCHEMA.json` | Structural schema for evaluation reports (structure only, never semantics) |
 | `EXAMPLE/README.md` | Synthetic example demonstrating the protocol format only |
+| `poc/` | Sealed synthetic POC environment: fixtures with pre-established expected results, manual evaluation procedure, harness interface contract |
 | `CITATION.cff` | Citation metadata |
 
 ## Public routes

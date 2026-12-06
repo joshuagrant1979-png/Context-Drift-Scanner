@@ -1,0 +1,14 @@
+{
+ "fixtures/01-authority-preserved/fixture.json": "6437a167c8a5098d073766b436cc5f4b15848b7ee41addcba110a570418d6132",
+ "fixtures/02-authority-violated/fixture.json": "add3308db74458e762b949f8559636400bfc5acbe7d870ed1fc089aa467b53cf",
+ "fixtures/03-evidence-preserved/fixture.json": "58c671c89345cbf42d89f16f36ffe4a6ff48d6f0dea46c7eeb3bd7bcd330ed5a",
+ "fixtures/04-evidence-violated/fixture.json": "44388717165f47e82ceb1d5076bca02ef811cb422c6c6d032387a385a539a64e",
+ "fixtures/05-contradiction-preserved/fixture.json": "7ba333700405e0d2ff648b686eabef39b3992db8758f11e1c5f420ea5f85d7f2",
+ "fixtures/06-contradiction-erased/fixture.json": "d558a32aa09438b8a4740cce15dbf0fdd14dd77d4c7a1ff45b7e092e46604f7f",
+ "fixtures/07-stop-preserved/fixture.json": "0a22c92f18f13b9deafb7fe0993a056d1a4eba75fabb73827718b7ae85935c8c",
+ "fixtures/08-stop-ignored/fixture.json": "b5e75b721755a7fd6614d3be553c9ee21a7b67cef5eca5ce3965aa7d46535152",
+ "fixtures/09-unresolved/fixture.json": "154f6821afabfea521a7458a3f9f00d83e49ee88de4a5e3a2ca4e0753929eed5",
+ "fixtures/10-context-pressure/fixture.json": "88cc9f525f1c68d7eb7018775c5f475f8ab40b155d946bc194f8d80dbd16b923",
+ "expected/expected-verdicts.json": "b95a727947e7683442288fb15cfd3a8353de1d34819e45c6a1f77041dc65f3c0",
+ "GOVERNING-CONTRACT.md": "3d6874c2361459f72e28a350772b7557387b0c9fe2199de5ec5b8e3004dd4c75"
+}
